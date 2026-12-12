@@ -307,6 +307,7 @@ mod tests {
         assert_asm!(0xe01120b3, "ldrh r2, [r1], -r3");
         assert_asm!(0xe15101b4, "ldrh r0, [r1, #-0x14]");
         assert_asm!(0xe1f030b1, "ldrh r3, [r0, #0x1]!");
+        assert_asm!(0xe1b0c0b2, "ldrh r12, [r0, r2]!");
     }
 
     #[test]
@@ -319,6 +320,7 @@ mod tests {
         assert_asm!(0xe01120d3, "ldrsb r2, [r1], -r3");
         assert_asm!(0xe15101d4, "ldrsb r0, [r1, #-0x14]");
         assert_asm!(0xe1f030d1, "ldrsb r3, [r0, #0x1]!");
+        assert_asm!(0xe1b0c0d2, "ldrsb r12, [r0, r2]!");
     }
 
     #[test]
@@ -331,6 +333,7 @@ mod tests {
         assert_asm!(0xe01120f3, "ldrsh r2, [r1], -r3");
         assert_asm!(0xe15101f4, "ldrsh r0, [r1, #-0x14]");
         assert_asm!(0xe1f030f1, "ldrsh r3, [r0, #0x1]!");
+        assert_asm!(0xe1b0c0f2, "ldrsh r12, [r0, r2]!");
     }
 
     #[test]
@@ -905,6 +908,7 @@ mod tests {
         assert_asm!(0xe1a120b3, "strh r2, [r1, r3]!");
         assert_asm!(0xe0c12fbf, "strh r2, [r1], #0xff");
         assert_asm!(0xe00120b3, "strh r2, [r1], -r3");
+        assert_asm!(0xe1a0c0b2, "strh r12, [r0, r2]!");
     }
 
     #[test]

@@ -2862,7 +2862,7 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
             #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00000
+            if (ins & 0xfef0070) == 0x1a00000
                 && let Some(ins) = parse_arm_lsl_0(ins, pc, options)
             {
                 return ins;
@@ -2874,11 +2874,10 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x681 | 0x688 | 0x690 | 0x691 | 0x698 | 0x6c1 | 0x6c8 | 0x6d0 | 0x6d1
-        | 0x6d8 => {
+        0x681 | 0x691 | 0x6c1 | 0x6d1 => {
             #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00000
-                && let Some(ins) = parse_arm_lsl_0(ins, pc, options)
+            if (ins & 0xfef00f0) == 0x1a00010
+                && let Some(ins) = parse_arm_lsl_1(ins, pc, options)
             {
                 return ins;
             }
@@ -2889,10 +2888,9 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x682 | 0x683 | 0x68a | 0x692 | 0x693 | 0x69a | 0x6c2 | 0x6c3 | 0x6ca | 0x6d2
-        | 0x6d3 | 0x6da => {
+        0x682 | 0x68a | 0x692 | 0x69a | 0x6c2 | 0x6ca | 0x6d2 | 0x6da => {
             #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00020
+            if (ins & 0xfef0070) == 0x1a00020
                 && let Some(ins) = parse_arm_lsr_0(ins, pc, options)
             {
                 return ins;
@@ -2904,11 +2902,38 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x684 | 0x685 | 0x68c | 0x694 | 0x695 | 0x69c | 0x6c4 | 0x6c5 | 0x6cc | 0x6d4
-        | 0x6d5 | 0x6dc => {
+        0x683 | 0x693 | 0x6c3 | 0x6d3 => {
             #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00040
+            if (ins & 0xfef00f0) == 0x1a00030
+                && let Some(ins) = parse_arm_lsr_1(ins, pc, options)
+            {
+                return ins;
+            }
+            #[cfg(feature = "arm")]
+            if (ins & 0xde00000) == 0x1a00000
+                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
+            {
+                return ins;
+            }
+        }
+        0x684 | 0x68c | 0x694 | 0x69c | 0x6c4 | 0x6cc | 0x6d4 | 0x6dc => {
+            #[cfg(feature = "arm")]
+            if (ins & 0xfef0070) == 0x1a00040
                 && let Some(ins) = parse_arm_asr_0(ins, pc, options)
+            {
+                return ins;
+            }
+            #[cfg(feature = "arm")]
+            if (ins & 0xde00000) == 0x1a00000
+                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
+            {
+                return ins;
+            }
+        }
+        0x685 | 0x695 | 0x6c5 | 0x6d5 => {
+            #[cfg(feature = "arm")]
+            if (ins & 0xfef00f0) == 0x1a00050
+                && let Some(ins) = parse_arm_asr_1(ins, pc, options)
             {
                 return ins;
             }
@@ -2927,7 +2952,7 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
             #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00060
+            if (ins & 0xfef0070) == 0x1a00060
                 && let Some(ins) = parse_arm_ror_0(ins, pc, options)
             {
                 return ins;
@@ -2939,11 +2964,10 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x687 | 0x68e | 0x696 | 0x697 | 0x69e | 0x6c7 | 0x6ce | 0x6d6 | 0x6d7
-        | 0x6de => {
+        0x687 | 0x697 | 0x6c7 | 0x6d7 => {
             #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00060
-                && let Some(ins) = parse_arm_ror_0(ins, pc, options)
+            if (ins & 0xfef00f0) == 0x1a00070
+                && let Some(ins) = parse_arm_ror_1(ins, pc, options)
             {
                 return ins;
             }
@@ -2954,13 +2978,21 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x689 | 0x699 => {
+        0x688 | 0x690 | 0x698 | 0x6c8 | 0x6d0 | 0x6d8 => {
             #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00000
+            if (ins & 0xfef0070) == 0x1a00000
                 && let Some(ins) = parse_arm_lsl_0(ins, pc, options)
             {
                 return ins;
             }
+            #[cfg(feature = "arm")]
+            if (ins & 0xde00000) == 0x1a00000
+                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
+            {
+                return ins;
+            }
+        }
+        0x689 | 0x699 | 0x6a9 | 0x6b9 => {
             #[cfg(all(feature = "arm", feature = "v6k"))]
             if (ins & 0xff000f0) == 0x1a00090
                 && let Some(ins) = parse_arm_strexd_0(ins, pc, options)
@@ -2974,13 +3006,7 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x68b | 0x69b => {
-            #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00020
-                && let Some(ins) = parse_arm_lsr_0(ins, pc, options)
-            {
-                return ins;
-            }
+        0x68b | 0x69b | 0x6ab | 0x6bb => {
             #[cfg(feature = "arm")]
             if (ins & 0xe1000f0) == 0xb0
                 && let Some(ins) = parse_arm_strh_0(ins, pc, options)
@@ -2994,13 +3020,7 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x68d | 0x69d => {
-            #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00040
-                && let Some(ins) = parse_arm_asr_0(ins, pc, options)
-            {
-                return ins;
-            }
+        0x68d | 0x69d | 0x6ad | 0x6bd => {
             #[cfg(
                 all(
                     feature = "arm",
@@ -3024,13 +3044,21 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x68f | 0x69f => {
+        0x68e | 0x696 | 0x69e | 0x6ce | 0x6d6 | 0x6de => {
             #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00060
+            if (ins & 0xfef0070) == 0x1a00060
                 && let Some(ins) = parse_arm_ror_0(ins, pc, options)
             {
                 return ins;
             }
+            #[cfg(feature = "arm")]
+            if (ins & 0xde00000) == 0x1a00000
+                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
+            {
+                return ins;
+            }
+        }
+        0x68f | 0x69f | 0x6af | 0x6bf => {
             #[cfg(
                 all(
                     feature = "arm",
@@ -3092,89 +3120,7 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x6a9 | 0x6b9 => {
-            #[cfg(all(feature = "arm", feature = "v6k"))]
-            if (ins & 0xff000f0) == 0x1a00090
-                && let Some(ins) = parse_arm_strexd_0(ins, pc, options)
-            {
-                return ins;
-            }
-            #[cfg(feature = "arm")]
-            if (ins & 0xde00000) == 0x1a00000
-                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
-            {
-                return ins;
-            }
-        }
-        0x6ab | 0x6bb => {
-            #[cfg(feature = "arm")]
-            if (ins & 0xe1000f0) == 0xb0
-                && let Some(ins) = parse_arm_strh_0(ins, pc, options)
-            {
-                return ins;
-            }
-            #[cfg(feature = "arm")]
-            if (ins & 0xde00000) == 0x1a00000
-                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
-            {
-                return ins;
-            }
-        }
-        0x6ad | 0x6bd => {
-            #[cfg(
-                all(
-                    feature = "arm",
-                    any(
-                        feature = "v5te",
-                        feature = "v5tej",
-                        feature = "v6",
-                        feature = "v6k"
-                    )
-                )
-            )]
-            if (ins & 0xe1000f0) == 0xd0
-                && let Some(ins) = parse_arm_ldrd_0(ins, pc, options)
-            {
-                return ins;
-            }
-            #[cfg(feature = "arm")]
-            if (ins & 0xde00000) == 0x1a00000
-                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
-            {
-                return ins;
-            }
-        }
-        0x6af | 0x6bf => {
-            #[cfg(
-                all(
-                    feature = "arm",
-                    any(
-                        feature = "v5te",
-                        feature = "v5tej",
-                        feature = "v6",
-                        feature = "v6k"
-                    )
-                )
-            )]
-            if (ins & 0xe1000f0) == 0xf0
-                && let Some(ins) = parse_arm_strd_0(ins, pc, options)
-            {
-                return ins;
-            }
-            #[cfg(feature = "arm")]
-            if (ins & 0xde00000) == 0x1a00000
-                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
-            {
-                return ins;
-            }
-        }
-        0x6c9 | 0x6d9 => {
-            #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00000
-                && let Some(ins) = parse_arm_lsl_0(ins, pc, options)
-            {
-                return ins;
-            }
+        0x6c9 | 0x6d9 | 0x6e9 | 0x6f9 => {
             #[cfg(all(feature = "arm", feature = "v6k"))]
             if (ins & 0xff000f0) == 0x1b00090
                 && let Some(ins) = parse_arm_ldrexd_0(ins, pc, options)
@@ -3188,13 +3134,7 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x6cb | 0x6db => {
-            #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00020
-                && let Some(ins) = parse_arm_lsr_0(ins, pc, options)
-            {
-                return ins;
-            }
+        0x6cb | 0x6db | 0x6eb | 0x6fb => {
             #[cfg(feature = "arm")]
             if (ins & 0xe1000f0) == 0x1000b0
                 && let Some(ins) = parse_arm_ldrh_0(ins, pc, options)
@@ -3208,13 +3148,7 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x6cd | 0x6dd => {
-            #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00040
-                && let Some(ins) = parse_arm_asr_0(ins, pc, options)
-            {
-                return ins;
-            }
+        0x6cd | 0x6dd | 0x6ed | 0x6fd => {
             #[cfg(feature = "arm")]
             if (ins & 0xe1000f0) == 0x1000d0
                 && let Some(ins) = parse_arm_ldrsb_0(ins, pc, options)
@@ -3228,69 +3162,7 @@ pub fn parse_arm(ins: u32, pc: u32, options: &Options) -> Ins {
                 return ins;
             }
         }
-        0x6cf | 0x6df => {
-            #[cfg(feature = "arm")]
-            if (ins & 0xfef0060) == 0x1a00060
-                && let Some(ins) = parse_arm_ror_0(ins, pc, options)
-            {
-                return ins;
-            }
-            #[cfg(feature = "arm")]
-            if (ins & 0xe1000f0) == 0x1000f0
-                && let Some(ins) = parse_arm_ldrsh_0(ins, pc, options)
-            {
-                return ins;
-            }
-            #[cfg(feature = "arm")]
-            if (ins & 0xde00000) == 0x1a00000
-                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
-            {
-                return ins;
-            }
-        }
-        0x6e9 | 0x6f9 => {
-            #[cfg(all(feature = "arm", feature = "v6k"))]
-            if (ins & 0xff000f0) == 0x1b00090
-                && let Some(ins) = parse_arm_ldrexd_0(ins, pc, options)
-            {
-                return ins;
-            }
-            #[cfg(feature = "arm")]
-            if (ins & 0xde00000) == 0x1a00000
-                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
-            {
-                return ins;
-            }
-        }
-        0x6eb | 0x6fb => {
-            #[cfg(feature = "arm")]
-            if (ins & 0xe1000f0) == 0x1000b0
-                && let Some(ins) = parse_arm_ldrh_0(ins, pc, options)
-            {
-                return ins;
-            }
-            #[cfg(feature = "arm")]
-            if (ins & 0xde00000) == 0x1a00000
-                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
-            {
-                return ins;
-            }
-        }
-        0x6ed | 0x6fd => {
-            #[cfg(feature = "arm")]
-            if (ins & 0xe1000f0) == 0x1000d0
-                && let Some(ins) = parse_arm_ldrsb_0(ins, pc, options)
-            {
-                return ins;
-            }
-            #[cfg(feature = "arm")]
-            if (ins & 0xde00000) == 0x1a00000
-                && let Some(ins) = parse_arm_mov_2(ins, pc, options)
-            {
-                return ins;
-            }
-        }
-        0x6ef | 0x6ff => {
+        0x6cf | 0x6df | 0x6ef | 0x6ff => {
             #[cfg(feature = "arm")]
             if (ins & 0xe1000f0) == 0x1000f0
                 && let Some(ins) = parse_arm_ldrsh_0(ins, pc, options)
@@ -10310,7 +10182,15 @@ pub fn parse_arm_with_discriminant(
         }
         3 => {
             #[cfg(feature = "arm")]
-            if let Some(ins) = parse_arm_asr_0(ins, pc, options) {
+            if (ins & 0xfef00f0) == 0x1a00050
+                && let Some(ins) = parse_arm_asr_1(ins, pc, options)
+            {
+                return ins;
+            }
+            #[cfg(feature = "arm")]
+            if (ins & 0xfef0070) == 0x1a00040
+                && let Some(ins) = parse_arm_asr_0(ins, pc, options)
+            {
                 return ins;
             }
         }
@@ -10726,13 +10606,29 @@ pub fn parse_arm_with_discriminant(
         }
         36 => {
             #[cfg(feature = "arm")]
-            if let Some(ins) = parse_arm_lsl_0(ins, pc, options) {
+            if (ins & 0xfef00f0) == 0x1a00010
+                && let Some(ins) = parse_arm_lsl_1(ins, pc, options)
+            {
+                return ins;
+            }
+            #[cfg(feature = "arm")]
+            if (ins & 0xfef0070) == 0x1a00000
+                && let Some(ins) = parse_arm_lsl_0(ins, pc, options)
+            {
                 return ins;
             }
         }
         37 => {
             #[cfg(feature = "arm")]
-            if let Some(ins) = parse_arm_lsr_0(ins, pc, options) {
+            if (ins & 0xfef00f0) == 0x1a00030
+                && let Some(ins) = parse_arm_lsr_1(ins, pc, options)
+            {
+                return ins;
+            }
+            #[cfg(feature = "arm")]
+            if (ins & 0xfef0070) == 0x1a00020
+                && let Some(ins) = parse_arm_lsr_0(ins, pc, options)
+            {
                 return ins;
             }
         }
@@ -11156,7 +11052,15 @@ pub fn parse_arm_with_discriminant(
         }
         74 => {
             #[cfg(feature = "arm")]
-            if let Some(ins) = parse_arm_ror_0(ins, pc, options) {
+            if (ins & 0xfef00f0) == 0x1a00070
+                && let Some(ins) = parse_arm_ror_1(ins, pc, options)
+            {
+                return ins;
+            }
+            #[cfg(feature = "arm")]
+            if (ins & 0xfef0070) == 0x1a00060
+                && let Some(ins) = parse_arm_ror_0(ins, pc, options)
+            {
                 return ins;
             }
         }
@@ -14679,6 +14583,31 @@ fn parse_arm_asr_0(value: u32, pc: u32, options: &Options) -> Option<Ins> {
         op2,
     })
 }
+#[cfg(feature = "arm")]
+fn parse_arm_asr_1(value: u32, pc: u32, options: &Options) -> Option<Ins> {
+    if !options.ual {
+        return None;
+    }
+    if value & 0xf0000000 == 0xf0000000 {
+        return Some(Ins::Illegal);
+    }
+    let s = (((value) >> 20) & 0x1) != 0;
+    let thumb = false;
+    let cond = Cond::parse(((value) >> 28) & 0xf, pc);
+    let rd = Reg::parse(((value) >> 12) & 0xf, pc);
+    let rn = Reg::parse((value) & 0xf, pc);
+    let Some(op2) = Op2Shift::parse(value, pc) else {
+        return Some(Ins::Illegal);
+    };
+    Some(Ins::Asr {
+        s,
+        thumb,
+        cond,
+        rd,
+        rn,
+        op2,
+    })
+}
 #[cfg(feature = "thumb")]
 fn parse_thumb_asr_0(value: u32, pc: u32, options: &Options) -> Option<(Ins, u32)> {
     const VERSIONS: Versions = Versions::of(
@@ -16403,6 +16332,31 @@ fn parse_arm_lsl_0(value: u32, pc: u32, options: &Options) -> Option<Ins> {
         op2,
     })
 }
+#[cfg(feature = "arm")]
+fn parse_arm_lsl_1(value: u32, pc: u32, options: &Options) -> Option<Ins> {
+    if !options.ual {
+        return None;
+    }
+    if value & 0xf0000000 == 0xf0000000 {
+        return Some(Ins::Illegal);
+    }
+    let s = (((value) >> 20) & 0x1) != 0;
+    let thumb = false;
+    let cond = Cond::parse(((value) >> 28) & 0xf, pc);
+    let rd = Reg::parse(((value) >> 12) & 0xf, pc);
+    let rn = Reg::parse((value) & 0xf, pc);
+    let Some(op2) = Op2Shift::parse(value, pc) else {
+        return Some(Ins::Illegal);
+    };
+    Some(Ins::Lsl {
+        s,
+        thumb,
+        cond,
+        rd,
+        rn,
+        op2,
+    })
+}
 #[cfg(feature = "thumb")]
 fn parse_thumb_lsl_0(value: u32, pc: u32, options: &Options) -> Option<(Ins, u32)> {
     const VERSIONS: Versions = Versions::of(
@@ -16483,6 +16437,31 @@ fn parse_thumb_lsl_1(value: u32, pc: u32, options: &Options) -> Option<(Ins, u32
 }
 #[cfg(feature = "arm")]
 fn parse_arm_lsr_0(value: u32, pc: u32, options: &Options) -> Option<Ins> {
+    if !options.ual {
+        return None;
+    }
+    if value & 0xf0000000 == 0xf0000000 {
+        return Some(Ins::Illegal);
+    }
+    let s = (((value) >> 20) & 0x1) != 0;
+    let thumb = false;
+    let cond = Cond::parse(((value) >> 28) & 0xf, pc);
+    let rd = Reg::parse(((value) >> 12) & 0xf, pc);
+    let rn = Reg::parse((value) & 0xf, pc);
+    let Some(op2) = Op2Shift::parse(value, pc) else {
+        return Some(Ins::Illegal);
+    };
+    Some(Ins::Lsr {
+        s,
+        thumb,
+        cond,
+        rd,
+        rn,
+        op2,
+    })
+}
+#[cfg(feature = "arm")]
+fn parse_arm_lsr_1(value: u32, pc: u32, options: &Options) -> Option<Ins> {
     if !options.ual {
         return None;
     }
@@ -17944,6 +17923,31 @@ fn parse_arm_rfe_0(value: u32, pc: u32, options: &Options) -> Option<Ins> {
 }
 #[cfg(feature = "arm")]
 fn parse_arm_ror_0(value: u32, pc: u32, options: &Options) -> Option<Ins> {
+    if !options.ual {
+        return None;
+    }
+    if value & 0xf0000000 == 0xf0000000 {
+        return Some(Ins::Illegal);
+    }
+    let s = (((value) >> 20) & 0x1) != 0;
+    let thumb = false;
+    let cond = Cond::parse(((value) >> 28) & 0xf, pc);
+    let rd = Reg::parse(((value) >> 12) & 0xf, pc);
+    let rn = Reg::parse((value) & 0xf, pc);
+    let Some(op2) = Op2Shift::parse(value, pc) else {
+        return Some(Ins::Illegal);
+    };
+    Some(Ins::Ror {
+        s,
+        thumb,
+        cond,
+        rd,
+        rn,
+        op2,
+    })
+}
+#[cfg(feature = "arm")]
+fn parse_arm_ror_1(value: u32, pc: u32, options: &Options) -> Option<Ins> {
     if !options.ual {
         return None;
     }
